@@ -136,17 +136,6 @@ Command not found in plan:
 - ask a more specific request
 - rerun after ensuring required CLI tools are installed
 
-## GitHub Push (First Time)
-
-```bash
-git init
-git add .
-git commit -m "feat: initial NL-Shell release"
-git branch -M main
-git remote add origin <your_repo_url>
-git push -u origin main
-```
-
 ## Disclaimer
 
 AI-generated shell commands can be wrong. Always review commands before approving execution.
