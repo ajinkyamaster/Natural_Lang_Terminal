@@ -252,6 +252,17 @@ WINDOWS_PRESET_ALIASES = {
     "startup impact": "startup-impact",
 }
 
+WINDOWS_PRESET_DESCRIPTIONS = {
+    "system-health": "CPU, memory, disk, uptime, and thermal signals",
+    "battery-health": "Battery status, report, and charging health",
+    "gpu-status": "GPU model, driver, and usage checks",
+    "network-health": "Adapter, IP, DNS, and connectivity checks",
+    "storage-health": "Drive capacity and storage health checks",
+    "windows-update-status": "Pending and recent Windows update state",
+    "security-status": "Defender and firewall protection indicators",
+    "startup-impact": "Startup entries and boot impact summary",
+}
+
 WINDOWS_MUTATING_PATTERNS = [
     r"\b(winget|choco|scoop)\s+(install|upgrade|uninstall|remove)\b",
     r"\b(reg\s+add|reg\s+delete)\b",
@@ -328,7 +339,11 @@ def print_windows_presets() -> None:
     print()
     print(f"{BOLD}Windows Assistant Presets:{RESET}")
     for key in WINDOWS_INTENT_PRESETS:
-        print(f"  - {key}")
+        desc = WINDOWS_PRESET_DESCRIPTIONS.get(key, "")
+        if desc:
+            print(f"  - {key:<22} {desc}")
+        else:
+            print(f"  - {key}")
     print("Use: !preset <name>")
 
 
